@@ -1,0 +1,1022 @@
+/* ============================================
+   EVENT MANAGEMENT SYSTEM - PROFESSIONAL UI
+   Clean, modern, user-friendly design
+============================================ */
+/* ============================================
+   GLOBAL GRADIENT BACKGROUND
+============================================ */
+
+/* Apply gradient background to all pages */
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Make cards and content containers white with transparency effect */
+.card, 
+.table-container,
+.content-card,
+.form-card,
+.stat-card,
+.event-card,
+.modal-content,
+.table {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(0px);
+    border: none;
+}
+
+/* For dashboard stat cards */
+.stat-card {
+    background: white;
+}
+
+/* For tables inside containers */
+.table-container {
+    background: white;
+    border-radius: 16px;
+    padding: 1.25rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+}
+
+/* Keep navbar dark but with slight transparency */
+.navbar {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+/* Make main content containers stand out */
+main .container,
+.organizer-main .main-content,
+.admin-main .main-content {
+    background: transparent;
+}
+
+/* Hero section on landing page - make it stand out */
+.hero-section {
+    background: linear-gradient(135deg, rgba(30,41,59,0.95) 0%, rgba(15,23,42,0.95) 100%);
+    border-radius: 0;
+    margin: -1rem -1rem 2rem -1rem;
+    padding: 3rem 0;
+}
+
+/* Footer styling with transparency */
+footer {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Form controls stay white */
+.form-control,
+.form-select {
+    background: white;
+    border: 1.5px solid #e2e8f0;
+}
+
+/* Alert styling on gradient background */
+.alert {
+    background: white;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* CSS Variables for consistent theming */
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a56d4;
+    --secondary: #6c757d;
+    --success: #2dc653;
+    --danger: #ef233c;
+    --warning: #ffb703;
+    --info: #4cc9f0;
+    --dark: #1e293b;
+    --light: #f8f9fa;
+    --gray-100: #f8f9fa;
+    --gray-200: #e9ecef;
+    --gray-300: #dee2e6;
+    --gray-400: #ced4da;
+    --gray-500: #adb5bd;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+    --shadow: 0 4px 6px rgba(0,0,0,0.07);
+    --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.1);
+    --radius: 12px;
+    --radius-sm: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f5f7fb;
+    color: var(--dark);
+    line-height: 1.5;
+    padding-top: 70px;
+}
+
+/* ============================================
+   TYPOGRAPHY
+============================================ */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+h2:after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 2px;
+}
+
+.lead {
+    font-size: 1.1rem;
+    color: var(--secondary);
+    font-weight: 400;
+}
+
+/* ============================================
+   NAVBAR - Fixed Professional Header
+============================================ */
+.navbar {
+    background: linear-gradient(135deg, var(--dark) 0%, #0f172a 100%) !important;
+    box-shadow: var(--shadow-md);
+    padding: 0.85rem 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+}
+
+.navbar-brand i {
+    margin-right: 8px;
+    color: var(--primary);
+}
+
+.nav-link {
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    transition: all 0.2s ease;
+    border-radius: var(--radius-sm);
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   CARDS - Clean, subtle shadow
+============================================ */
+.card {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
+    background: white;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-header {
+    background: white;
+    border-bottom: 2px solid var(--gray-200);
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================
+   BUTTONS - Modern and clean
+============================================ */
+.btn {
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 1.25rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: var(--primary);
+    box-shadow: 0 2px 4px rgba(67,97,238,0.2);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(67,97,238,0.3);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary);
+    background: transparent;
+    color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary);
+    transform: translateY(-1px);
+}
+
+.btn-sm {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+}
+
+/* ============================================
+   TABLES - Clean and readable
+============================================ */
+.table {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.table thead th {
+    background: var(--dark);
+    color: white;
+    font-weight: 600;
+    padding: 1rem;
+    border: none;
+}
+
+.table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background: var(--gray-100);
+}
+
+.table td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+/* ============================================
+   FORMS - Clean inputs
+============================================ */
+.form-control, .form-select {
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(67,97,238,0.1);
+    outline: none;
+}
+
+label {
+    font-weight: 500;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+    color: var(--dark);
+}
+
+/* ============================================
+   BADGES - Status indicators
+============================================ */
+.badge {
+    padding: 0.4rem 0.8rem;
+    font-weight: 500;
+    font-size: 0.7rem;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+}
+
+.badge-success {
+    background: var(--success);
+}
+
+.badge-warning {
+    background: var(--warning);
+    color: var(--dark);
+}
+
+.badge-danger {
+    background: var(--danger);
+}
+
+.badge-info {
+    background: var(--info);
+}
+
+/* ============================================
+   ALERTS - Subtle notifications
+============================================ */
+.alert {
+    border: none;
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+}
+
+.alert-success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.alert-danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.alert-warning {
+    background: #fed7aa;
+    color: #92400e;
+}
+
+.alert-info {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+/* ============================================
+   DASHBOARD STATS CARDS
+============================================ */
+.stat-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
+    border-left: 4px solid var(--primary);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.25rem;
+}
+
+.stat-card .stat-label {
+    font-size: 0.85rem;
+    color: var(--secondary);
+    font-weight: 500;
+}
+
+/* ============================================
+   EVENT CARDS (for browse events)
+============================================ */
+.event-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
+    height: 100%;
+}
+
+.event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.event-card .event-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: 1rem;
+    color: white;
+}
+
+.event-card .event-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.event-card .event-organizer {
+    font-size: 0.75rem;
+    opacity: 0.9;
+}
+
+.event-card .event-body {
+    padding: 1rem;
+}
+
+.event-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0.75rem 0;
+    font-size: 0.8rem;
+    color: var(--secondary);
+}
+
+.event-meta i {
+    width: 16px;
+    color: var(--primary);
+}
+
+.progress-bar-custom {
+    height: 6px;
+    background: var(--gray-200);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 0.75rem 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--success);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* ============================================
+   FOOTER
+============================================ */
+footer {
+    background: white;
+    border-top: 1px solid var(--gray-200);
+    padding: 1.5rem 0;
+    margin-top: 3rem;
+    color: var(--secondary);
+    font-size: 0.85rem;
+}
+
+/* ============================================
+   UTILITIES
+============================================ */
+.container {
+    max-width: 1280px;
+}
+
+.shadow-hover {
+    transition: all 0.2s ease;
+}
+
+.shadow-hover:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media (max-width: 768px) {
+    body {
+        padding-top: 60px;
+    }
+    
+    h2 {
+        font-size: 1.4rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .table {
+        font-size: 0.8rem;
+    }
+    
+    .table td, .table th {
+        padding: 0.6rem;
+    }
+    
+    .stat-card .stat-value {
+        font-size: 1.5rem;
+    }
+}
+
+html{
+    overflow-y: scroll;
+}
+
+/* ============================================
+   STICKY FOOTER - Always at bottom
+============================================ */
+
+/* Make html and body take full height */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Make body a flex container */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Full viewport height */
+}
+
+/* Main content should grow to push footer down */
+main {
+    flex: 1 0 auto;
+}
+
+/* Footer stays at bottom */
+footer {
+    flex-shrink: 0;
+    background: white;
+    border-top: 1px solid var(--gray-200);
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+    color: var(--secondary);
+    font-size: 0.85rem;
+}
+
+/* Remove any conflicting margin-top from footer */
+footer .container {
+    margin-top: 0;
+}
+
+/* ============================================
+   ANIMATIONS (Subtle)
+============================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card, .stat-card, .event-card {
+    animation: fadeIn 0.3s ease-out;
+}
+
+
+/* ============================================
+   GLOBAL PAGE STYLES FOR GRADIENT BACKGROUND
+============================================ */
+
+/* Make all content cards look great on gradient */
+.content-card,
+.form-card,
+.table-container {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+}
+
+/* Dashboard stat cards */
+.stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.25rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Tables */
+.table {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: #1e293b;
+    color: white;
+    font-weight: 600;
+    border: none;
+}
+
+/* Forms */
+.form-control, .form-select {
+    background: white;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 0.6rem 1rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: #64748b;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 10px;
+}
+
+/* Alerts on gradient background */
+.alert {
+    background: white;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Page headings */
+h2, h3, h4 {
+    color: #1e293b;
+}
+
+/* Make text on gradient readable */
+.lead, p {
+    color: #334155;
+}
+
+/* Event cards for browse events */
+.event-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    height: 100%;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* Ticket cards */
+.card.border-primary, .card.border-success, .card.border-warning {
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .content-card,
+    .form-card,
+    .table-container {
+        padding: 1rem;
+    }
+    
+    .stat-card .stat-value {
+        font-size: 1.5rem;
+    }
+}
+
+
+
+
+
+/* ============================================
+   TEXT CONTRAST FIXES FOR GRADIENT BACKGROUND
+============================================ */
+
+/* Ensure all body text is readable */
+body {
+    color: #1e293b;
+}
+
+/* Headings need to be dark and bold */
+h1, h2, h3, h4, h5, h6 {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* Page titles (like "Organizer Dashboard") */
+h2 {
+    color: #1e293b;
+    text-shadow: none;
+}
+
+/* Lead text */
+.lead {
+    color: #334155;
+    font-weight: 500;
+}
+
+/* Stat cards - ensure text is dark */
+.stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.25rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.stat-card .stat-value {
+    color: #1e293b;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.stat-card .stat-label {
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Table text contrast */
+.table {
+    background: white;
+    color: #1e293b;
+}
+
+.table td, .table th {
+    color: #1e293b;
+}
+
+.table td {
+    color: #334155;
+}
+
+/* Form labels */
+label {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* Form text */
+.form-control, .form-select {
+    color: #1e293b;
+    background: white;
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+/* Alert text */
+.alert {
+    color: #1e293b;
+}
+
+.alert-success {
+    color: #065f46;
+    background: #d1fae5;
+}
+
+.alert-danger {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.alert-warning {
+    color: #92400e;
+    background: #fed7aa;
+}
+
+.alert-info {
+    color: #1e40af;
+    background: #dbeafe;
+}
+
+/* Button text */
+.btn {
+    color: white;
+}
+
+.btn-primary {
+    color: white;
+}
+
+.btn-secondary {
+    color: white;
+}
+
+/* Card text */
+.card {
+    color: #1e293b;
+}
+
+.card-title {
+    color: #1e293b;
+}
+
+.card-text {
+    color: #475569;
+}
+
+/* Event card text */
+.event-card .event-title {
+    color: white;
+}
+
+.event-card .event-body {
+    color: #1e293b;
+}
+
+.event-meta {
+    color: #475569;
+}
+
+/* Footer text */
+.modern-footer {
+    color: #e2e8f0;
+}
+
+.modern-footer .footer-description {
+    color: #94a3b8;
+}
+
+.modern-footer .footer-links li {
+    color: #94a3b8;
+}
+
+.modern-footer .footer-links a {
+    color: #94a3b8;
+}
+
+.modern-footer .footer-links a:hover {
+    color: #667eea;
+}
+
+/* Breadcrumbs or any other text */
+.text-muted {
+    color: #64748b !important;
+}
+
+.text-primary {
+    color: #667eea !important;
+}
+
+/* Dashboard specific */
+.dashboard-stats {
+    color: #1e293b;
+}
+
+/* Make sure white text on dark backgrounds stays white */
+.navbar .nav-link,
+.navbar .navbar-brand,
+.navbar .navbar-brand i {
+    color: white;
+}
+
+.hero-section h1,
+.hero-section .lead {
+    color: white;
+}
+
+.hero-section .lead {
+    color: rgba(255,255,255,0.9) !important;
+}
+
+/* Badge text */
+.badge {
+    color: white;
+}
+
+.badge-warning {
+    color: #1e293b;
+}
+
+/* Modal text */
+.modal-content {
+    color: #1e293b;
+}
+
+.modal-title {
+    color: #1e293b;
+}
+
+/* Dropdown text */
+.dropdown-menu {
+    color: #1e293b;
+}
+
+.dropdown-item {
+    color: #1e293b;
+}
+
+/* Pagination text */
+.page-link {
+    color: #667eea;
+}
+
+/* Loading states */
+.loading-text {
+    color: #1e293b;
+}
+
+.form-input {
+    background: white;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    width: 100%;
+}
+
+.form-input:focus {
+    border-color: #667eea;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* User Avatar in Navbar */
+.user-avatar-mini {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-right: 8px;
+}
+
+.user-name-nav {
+    margin-right: 6px;
+}
+
+.dropdown-item i {
+    width: 20px;
+    margin-right: 8px;
+    color: #64748b;
+}
+
+.dropdown-item:hover i {
+    color: #667eea;
+}
+
+.dropdown-menu {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    padding: 0.5rem 0;
+    margin-top: 0.5rem;
+}
+
+.dropdown-item {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background: #f8fafc;
+    padding-left: 1.5rem;
+}
